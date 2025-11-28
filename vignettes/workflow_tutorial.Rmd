@@ -1,0 +1,73 @@
+---
+title: "CAR-T Label Transfer Workflow"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{CAR-T Label Transfer Workflow}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(CARTLabelTransfer)
+library(Seurat)
+```
+
+# Introduction
+
+This vignette demonstrates how to use the `CARTLabelTransfer` package to project a query scRNA-seq dataset onto a reference T-cell atlas.
+
+# Step 1: Load Data
+
+Load your query and reference Seurat objects.
+
+```{r, eval=FALSE}
+# Load your data here
+# reference <- readRDS("path/to/reference.rds")
+# query <- readRDS("path/to/query.rds")
+```
+
+# Step 2: Run Label Transfer
+
+Run the complete pipeline. This includes normalization (if needed), finding anchors, mapping, and projection.
+
+```{r, eval=FALSE}
+query_mapped <- run_label_transfer(
+  query_obj = query,
+  reference_obj = reference,
+  ref_umap_model = NULL # Assumes reference has "umap"
+)
+```
+
+# Step 3: Calculate QC Metrics
+
+Assess the quality of the transfer.
+
+```{r, eval=FALSE}
+query_mapped <- calculate_prediction_scores(query_mapped)
+query_mapped <- detect_outliers(query_mapped, threshold = 0.4)
+
+# Check coverage
+coverage <- calculate_mapping_coverage(query_mapped, threshold = 0.5)
+print(paste("Mapping Coverage:", coverage, "%"))
+```
+
+# Step 4: Visualization
+
+Visualize the results using the interactive dashboard.
+
+```{r, eval=FALSE}
+run_dashboard(query_mapped, reference)
+```
+
+Alternatively, generate a static QC plot:
+
+```{r, eval=FALSE}
+plot_qc_summary(query_mapped)
+```

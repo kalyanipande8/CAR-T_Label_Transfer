@@ -1,0 +1,19 @@
+Package: CARTLabelTransfer
+Type: Package
+Title: Single-cell CAR-T Label Transfer QC and Visualization
+Version: 0.1.0
+Author: Antigravity
+Maintainer: Antigravity <antigravity@example.com>
+Description: A pipeline for Seurat label transfer from a reference T-cell atlas to query scRNA-seq datasets. Includes automated QC metrics and an interactive Shiny dashboard.
+License: MIT
+Encoding: UTF-8
+LazyData: true
+Imports:
+    Seurat (>= 4.0.0),
+    shiny,
+    plotly,
+    ggplot2,
+    dplyr,
+    magrittr,
+    patchwork
+RoxygenNote: 7.2.3

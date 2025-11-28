@@ -1,0 +1,13 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+.DS_Store
+*.Rproj
+.Rapp.history
+inst/doc
+vignettes/*.html
+vignettes/*.pdf
+src/*.o
+src/*.so
+*.tar.gz
